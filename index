@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f0c29">
+<title>Come-Solo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+<style>
+/* ================================================
+   THEME VARIABLES
+   ================================================ */
+:root {
+  --bg1: #0f0c29;
+  --bg2: #302b63;
+  --bg3: #24243e;
+  --card: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.13);
+  --text: #f0f0ff;
+  --text-dim: rgba(240,240,255,0.5);
+  --accent: #ff9ff3;
+  --accent2: #ffeaa7;
+  --accent3: #48dbfb;
+  --green: #1dd1a1;
+  --hole-empty: rgba(0,0,0,0.45);
+  --hole-border: rgba(255,255,255,0.1);
+  --board-bg: rgba(255,255,255,0.04);
+  --shadow: 0 16px 48px rgba(0,0,0,0.55);
+  --glow1: rgba(255,159,243,0.13);
+  --glow2: rgba(255,234,167,0.08);
+  --glow3: rgba(72,219,251,0.06);
+}
+[data-theme="neon"] {
+  --bg1:#0a0a0a; --bg2:#0d1117; --bg3:#0a0a0a;
+  --card:rgba(0,255,136,0.06); --card-border:rgba(0,255,136,0.2);
+  --text:#e0ffe8; --text-dim:rgba(0,255,136,0.45);
+  --accent:#00ff88; --accent2:#ff00aa; --accent3:#00eeff; --green:#00ff88;
+  --hole-empty:rgba(0,255,136,0.07); --hole-border:rgba(0,255,136,0.22);
+  --board-bg:rgba(0,255,136,0.03); --shadow:0 16px 48px rgba(0,0,0,0.8);
+  --glow1:rgba(0,255,136,0.11); --glow2:rgba(255,0,170,0.08); --glow3:rgba(0,238,255,0.06);
+}
+[data-theme="ocean"] {
+  --bg1:#0a1628; --bg2:#0e2140; --bg3:#081525;
+  --card:rgba(100,200,255,0.07); --card-border:rgba(100,200,255,0.16);
+  --text:#d0eeff; --text-dim:rgba(150,220,255,0.5);
+  --accent:#00b4d8; --accent2:#90e0ef; --accent3:#48cae4; --green:#52b788;
+  --hole-empty:rgba(0,100,160,0.35); --hole-border:rgba(100,200,255,0.14);
+  --board-bg:rgba(0,100,180,0.06); --shadow:0 16px 48px rgba(0,0,30,0.6);
+  --glow1:rgba(0,180,216,0.12); --glow2:rgba(0,119,182,0.1); --glow3:rgba(144,224,239,0.06);
+}
+[data-theme="retro"] {
+  --bg1:#1a0a00; --bg2:#2d1200; --bg3:#1a0a00;
+  --card:rgba(255,140,0,0.07); --card-border:rgba(255,140,0,0.2);
+  --text:#ffe8cc; --text-dim:rgba(255,180,80,0.55);
+  --accent:#ff6600; --accent2:#ffcc00; --accent3:#ff3366; --green:#66ff33;
+  --hole-empty:rgba(80,20,0,0.5); --hole-border:rgba(255,100,0,0.22);
+  --board-bg:rgba(255,100,0,0.04); --shadow:0 16px 48px rgba(0,0,0,0.7);
+  --glow1:rgba(255,100,0,0.13); --glow2:rgba(255,200,0,0.08); --glow3:rgba(255,51,102,0.06);
+}
+[data-theme="obsidian"] {
+  --bg1:#0c0c0c; --bg2:#141414; --bg3:#0c0c0c;
+  --card:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.09);
+  --text:#e8e8e8; --text-dim:rgba(200,200,200,0.4);
+  --accent:#c9a84c; --accent2:#e8c97a; --accent3:#9db4c0; --green:#7ec8a0;
+  --hole-empty:rgba(0,0,0,0.6); --hole-border:rgba(255,255,255,0.07);
+  --board-bg:rgba(255,255,255,0.02); --shadow:0 16px 48px rgba(0,0,0,0.85);
+  --glow1:rgba(201,168,76,0.07); --glow2:rgba(154,180,192,0.06); --glow3:rgba(232,201,122,0.04);
+}
+
+[data-theme="madera"] {
+  --bg1:#2b1a0e;
+  --bg2:#3d2410;
+  --bg3:#1e1208;
+  --card:rgba(255,200,120,0.07);
+  --card-border:rgba(180,120,60,0.25);
+  --text:#f5e6c8;
+  --text-dim:rgba(210,175,110,0.55);
+  --accent:#d4813a;
+  --accent2:#f0c060;
+  --accent3:#e8a840;
+  --green:#7ec8a0;
+  --hole-empty:#1a0e06;
+  --hole-border:rgba(80,40,10,0.9);
+  --board-bg:transparent;
+  --shadow:0 20px 60px rgba(0,0,0,0.8);
+  --glow1:rgba(180,90,20,0.15);
+  --glow2:rgba(140,80,20,0.1);
+  --glow3:rgba(200,140,40,0.06);
+  /* Wood specific */
+  --wood-light: #c8874a;
+  --wood-mid:   #a0622c;
+  --wood-dark:  #6b3a14;
+  --wood-grain: #8b4c1e;
+  --peg-light:  #e8b870;
+  --peg-mid:    #c07030;
+  --peg-dark:   #7a3c10;
+  --hole-depth: #0d0805;
+}
+
+/* ================================================
+   RESET & BASE
+   ================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { height: 100%; }
+
+body {
+  height: 100%; height: 100dvh; /* dynamic viewport height */
+  overflow: hidden;
+  touch-action: manipulation;
+  background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  transition: background 0.4s;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse at 15% 15%, var(--glow1) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, var(--glow2) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 45%, var(--glow3) 0%, transparent 60%);
+  transition: background 0.4s;
+}
+
+/* ================================================
+   LAYOUT: BOARD ocupa todo — UI flota encima
+   ================================================ */
+#app {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- BOARD: ocupa TODO el espacio disponible ---- */
+.board-zone {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Sin wrapper extra — board directamente centrado */
+.tri-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tri-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* Celdas — tamaño calculado por JS con toda la pantalla disponible */
+.tri-cell {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tri-cell.empty-hole {
+  background: var(--hole-empty);
+  border: 2.5px solid var(--hole-border);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.55);
+  transition: background 0.12s;
+}
+.tri-cell.empty-hole:active { transform: scale(0.88); }
+
+.tri-cell.valid-target {
+  background: rgba(29,209,161,0.22);
+  border: 2.5px solid var(--green);
+  box-shadow: 0 0 16px rgba(29,209,161,0.5), inset 0 3px 8px rgba(0,0,0,0.3);
+  animation: pulse-target 1s infinite;
+}
+@keyframes pulse-target {
+  0%,100%{ box-shadow:0 0 10px rgba(29,209,161,0.45), inset 0 3px 8px rgba(0,0,0,0.3); }
+  50%    { box-shadow:0 0 26px rgba(29,209,161,0.85), inset 0 3px 8px rgba(0,0,0,0.3); }
+}
+
+/* PEG */
+.peg {
+  width: 84%; height: 84%;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.15s, filter 0.15s;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.6), inset 0 3px 6px rgba(255,255,255,0.3), inset 0 -3px 6px rgba(0,0,0,0.35);
+  cursor: pointer;
+  user-select: none;
+}
+.peg::after {
+  content:''; position:absolute;
+  top:13%; left:17%; width:30%; height:20%;
+  border-radius:50%; background:rgba(255,255,255,0.45);
+}
+.peg.selected {
+  transform: scale(1.2);
+  filter: brightness(1.35) drop-shadow(0 0 12px currentColor);
+  animation: sel-bounce 0.4s ease;
+}
+@keyframes sel-bounce {
+  0%{transform:scale(1)} 55%{transform:scale(1.3)} 100%{transform:scale(1.2)}
+}
+.peg.captured { animation: pop-out 0.3s ease forwards; }
+@keyframes pop-out {
+  0%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.5);opacity:0.4}
+  100%{transform:scale(0);opacity:0}
+}
+.peg.land { animation: land-in 0.3s ease; }
+@keyframes land-in {
+  0%{transform:scale(0)} 65%{transform:scale(1.25)} 100%{transform:scale(1)}
+}
+
+/* Colores */
+.pc0{background:radial-gradient(circle at 38% 32%,#ff8585,#cc2929);}
+.pc1{background:radial-gradient(circle at 38% 32%,#ffbe76,#e67e22);}
+.pc2{background:radial-gradient(circle at 38% 32%,#ffeaa7,#f9ca24);}
+.pc3{background:radial-gradient(circle at 38% 32%,#55efc4,#00b894);}
+.pc4{background:radial-gradient(circle at 38% 32%,#74b9ff,#0984e3);}
+.pc5{background:radial-gradient(circle at 38% 32%,#a29bfe,#6c5ce7);}
+.pc6{background:radial-gradient(circle at 38% 32%,#fd79a8,#e84393);}
+
+/* pos label */
+.pos-lbl{position:absolute;bottom:1px;right:3px;font-size:7px;opacity:0.2;color:#fff;font-family:monospace;pointer-events:none;}
+
+/* ---- HUD FLOTANTE (encima del tablero) ---- */
+/* Top HUD */
+.hud-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top, 10px) 12px 0;
+  pointer-events: none;
+}
+.hud-top > * { pointer-events: auto; }
+
+.logo-pill {
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 6px 14px 5px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.logo-pill .logo-txt {
+  font-family: 'Righteous', cursive;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(255,159,243,0.4));
+  line-height: 1;
+}
+.logo-pill .logo-sub {
+  font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-dim); -webkit-text-fill-color: var(--text-dim); filter: none;
+}
+
+.hud-icons {
+  display: flex; gap: 6px; align-items: flex-start;
+}
+
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  font-size: 1.15rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  user-select: none;
+}
+.icon-btn:active { transform: scale(0.85); }
+.icon-btn.muted { opacity: 0.38; }
+
+/* Stats pills flotando a la izquierda media */
+.hud-stats {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.stat-pill {
+  background: rgba(0,0,0,0.48);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 5px 10px;
+  text-align: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  min-width: 52px;
+  transition: border-color 0.3s;
+}
+.stat-pill.highlight {
+  border-color: var(--accent2);
+  animation: stat-pop 0.3s ease;
+}
+@keyframes stat-pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.09)} }
+.stat-label { font-size: 0.48rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+.stat-value { font-family: 'Righteous', cursive; font-size: 1.05rem; color: var(--accent2); line-height: 1.1; }
+.stat-value.rec { color: var(--accent3); font-size: 0.82rem; }
+
+/* Status pill — bottom flotante */
+.hud-status {
+  position: absolute;
+  bottom: 72px; /* encima de los controles */
+  left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.status-pill {
+  background: rgba(0,0,0,0.52);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 6px 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent3);
+  letter-spacing: 0.04em;
+}
+
+/* Progress bar dentro del status */
+.prog-track {
+  position: absolute;
+  bottom: 62px; left: 12px; right: 12px;
+  z-index: 10;
+  background: rgba(0,0,0,0.3);
+  border-radius: 4px; height: 4px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--green));
+  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ---- BOTTOM CONTROLS ---- */
+.controls {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px env(safe-area-inset-bottom, 8px);
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.ctrl-btn {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 9px 4px 8px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  user-select: none;
+}
+.ctrl-btn:active { transform: scale(0.92); background: rgba(255,255,255,0.14); }
+.ctrl-btn .cb-icon { font-size: 1.25rem; }
+.ctrl-btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: #1a1a2e;
+  box-shadow: 0 3px 14px rgba(255,159,243,0.3);
+}
+.ctrl-btn.primary:active { filter: brightness(1.1); }
+
+.dev-credit {
+  width: 100%;
+  text-align: center;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  font-family: 'Nunito', sans-serif;
+  padding: 2px 0 0;
+  order: 99;
+}
+
+/* ================================================
+   THEME SELECTOR (bottom sheet style)
+   ================================================ */
+.theme-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.theme-sheet.open { display: flex; }
+.theme-panel {
+  background: linear-gradient(160deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--card-border);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 24px 32px;
+  width: 100%; max-width: 480px;
+  animation: sheet-up 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); } to { transform: translateY(0); }
+}
+.theme-panel h4 {
+  font-family: 'Righteous', cursive;
+  color: var(--accent2); font-size: 1rem;
+  text-align: center; margin-bottom: 16px;
+}
+.theme-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.theme-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 12px 16px;
+  cursor: pointer; transition: all 0.18s;
+}
+.theme-item:active { transform: scale(0.97); }
+.theme-item.active { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+.theme-swatch {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.theme-name { font-weight: 800; font-size: 0.9rem; }
+.theme-desc { font-size: 0.7rem; color: var(--text-dim); }
+.theme-check { margin-left: auto; font-size: 1.2rem; opacity: 0; }
+.theme-item.active .theme-check { opacity: 1; }
+
+/* ================================================
+   RULES SHEET
+   ================================================ */
+.rules-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.rules-sheet.open { display: flex; }
+.rules-panel {
+  background: linear-gradient(160deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--card-border);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 24px 40px;
+  width: 100%; max-width: 480px;
+  animation: sheet-up 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.rules-panel h4 {
+  font-family: 'Righteous', cursive;
+  color: var(--accent3); font-size: 1rem;
+  text-align: center; margin-bottom: 14px;
+}
+.rules-panel ul { padding-left: 1.2rem; list-style: none; }
+.rules-panel li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;
+  position: relative;
+}
+.rules-panel li::before { content:'▸'; color: var(--accent); margin-right: 8px; }
+.sheet-close {
+  display: block; text-align: center; margin-bottom: 12px;
+  width: 40px; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,0.2); margin: 0 auto 16px;
+}
+
+/* ================================================
+   RECORDS SHEET
+   ================================================ */
+.records-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.records-sheet.open { display: flex; }
+.records-panel {
+  background: linear-gradient(160deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--card-border);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 24px 40px;
+  width: 100%; max-width: 480px;
+  animation: sheet-up 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.records-panel h4 {
+  font-family: 'Righteous', cursive;
+  color: var(--accent2); font-size: 1rem;
+  text-align: center; margin-bottom: 14px;
+}
+.rec-row {
+  display: flex; align-items: center;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 12px 16px;
+  margin-bottom: 8px; gap: 12px;
+}
+.rec-icon { font-size: 1.6rem; }
+.rec-info { flex: 1; }
+.rec-title { font-weight: 800; font-size: 0.85rem; }
+.rec-detail { font-size: 0.7rem; color: var(--text-dim); }
+.rec-val { font-family: 'Righteous', cursive; font-size: 1.3rem; color: var(--accent2); }
+.rec-empty { text-align:center; color:var(--text-dim); font-size:0.85rem; padding: 20px 0; }
+
+/* ================================================
+   MODALS (win / lose)
+   ================================================ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.78); z-index: 200;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 24px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: linear-gradient(160deg, rgba(48,43,99,0.96), rgba(36,36,62,0.96));
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 28px; padding: 28px 24px;
+  text-align: center; width: 100%; max-width: 340px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  animation: modal-pop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modal-pop {
+  from{transform:scale(0.65);opacity:0} to{transform:scale(1);opacity:1}
+}
+.modal .big-emoji { font-size: 4.5rem; margin-bottom: 0.4rem; }
+.modal h2 { font-family: 'Righteous', cursive; font-size: 2rem; margin-bottom: 0.2rem; }
+.modal.win h2 { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.modal.lose h2 { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+.modal p { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.55; }
+.modal-btns { display: flex; flex-direction: column; gap: 10px; }
+.mbtn {
+  padding: 14px; border-radius: 16px; border: none;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 0.9rem; cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.mbtn:active { transform: scale(0.95); }
+.mbtn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #1a1a2e; }
+.mbtn.secondary { background: var(--card); border: 1px solid var(--card-border); color: var(--text); }
+
+/* Star row */
+.star-row { display:flex; justify-content:center; gap:6px; margin: 6px 0; font-size:2rem; }
+.star { display:inline-block; }
+.star.lit { animation: star-pop 0.4s ease forwards; }
+@keyframes star-pop {
+  0%{transform:scale(0) rotate(-25deg);opacity:0}
+  70%{transform:scale(1.3) rotate(5deg)}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+/* New record badge */
+.rec-badge {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#1a1a2e; font-size:0.68rem; font-weight:900;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:0.25rem 0.7rem; border-radius:20px;
+  margin: 6px 0 10px;
+  animation: badge-pop 0.4s ease;
+}
+@keyframes badge-pop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* ================================================
+   TOAST
+   ================================================ */
+.toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #1a1a2e; font-family:'Righteous',cursive;
+  font-size: 0.85rem; padding: 10px 22px;
+  border-radius: 30px; z-index: 500;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s;
+  white-space: nowrap; opacity: 0;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ================================================
+   CONFETTI
+   ================================================ */
+.confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:300; overflow:hidden; }
+.conf { position:absolute; border-radius:2px; animation:fall linear forwards; }
+@keyframes fall {
+  0%{transform:translateY(-20px) rotate(0);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* ================================================
+   TEMA MADERA — máximo realismo
+   ================================================ */
+
+/* Fondo con veta de madera oscura */
+[data-theme="madera"] body {
+  background:
+    repeating-linear-gradient(
+      89deg,
+      transparent 0px, transparent 5px,
+      rgba(0,0,0,0.07) 5px, rgba(0,0,0,0.07) 6px,
+      transparent 6px, transparent 14px,
+      rgba(180,90,20,0.04) 14px, rgba(180,90,20,0.04) 15px
+    ),
+    repeating-linear-gradient(
+      91deg,
+      transparent 0px, transparent 22px,
+      rgba(0,0,0,0.04) 22px, rgba(0,0,0,0.04) 23px
+    ),
+    linear-gradient(160deg, #2b1a0e 0%, #3d2410 50%, #1e1208 100%);
+}
+
+/* Superficie de tablero — madera pulida con luz lateral */
+[data-theme="madera"] .board-zone {
+  background:
+    repeating-linear-gradient(
+      88deg,
+      transparent 0px,           transparent 5px,
+      rgba(0,0,0,0.09) 5px,      rgba(0,0,0,0.09) 6px,
+      transparent 6px,           transparent 15px,
+      rgba(255,160,60,0.05) 15px, rgba(255,160,60,0.05) 16px,
+      transparent 16px,          transparent 28px,
+      rgba(0,0,0,0.06) 28px,    rgba(0,0,0,0.06) 29px
+    ),
+    repeating-linear-gradient(
+      94deg,
+      transparent 0px, transparent 40px,
+      rgba(0,0,0,0.04) 40px, rgba(0,0,0,0.04) 41px
+    ),
+    radial-gradient(ellipse at 30% 35%, #6e3c1c 0%, #4a2410 35%, #2e1608 70%, #1c0e04 100%);
+  box-shadow:
+    inset 8px 0  24px rgba(0,0,0,0.5),
+    inset -8px 0 24px rgba(0,0,0,0.4),
+    inset 0  10px 32px rgba(0,0,0,0.45),
+    inset 0 -10px 32px rgba(0,0,0,0.6);
+}
+
+/* Agujeros — cilindros profundos tallados */
+[data-theme="madera"] .tri-cell.empty-hole {
+  background:
+    radial-gradient(circle at 38% 28%,
+      rgba(160,90,30,0.12) 0%,
+      rgba(40,18,6,0.7)   30%,
+      #0e0805             55%,
+      #050302             100%
+    );
+  border: none;
+  box-shadow:
+    /* Profundidad interior */
+    inset 0  4px 12px rgba(0,0,0,0.98),
+    inset 0  2px  6px rgba(0,0,0,0.95),
+    inset  3px 0  8px rgba(0,0,0,0.8),
+    inset -2px 0  6px rgba(0,0,0,0.7),
+    inset 0 -2px  6px rgba(0,0,0,0.6),
+    /* Borde biselado iluminado */
+    0  1px 2px rgba(180,110,40,0.35),
+    0  2px 5px rgba(0,0,0,0.7);
+  overflow: visible;
+}
+
+/* Bevel del agujero — arco de luz en el borde */
+[data-theme="madera"] .tri-cell.empty-hole::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    rgba(220,140,55,0.45) 0deg,
+    rgba(160,90,30,0.2)   50deg,
+    transparent           110deg,
+    transparent           260deg,
+    rgba(220,140,55,0.2)  340deg,
+    rgba(220,140,55,0.45) 360deg
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Destino válido */
+[data-theme="madera"] .tri-cell.valid-target {
+  background:
+    radial-gradient(circle at 38% 28%,
+      rgba(80,210,130,0.28) 0%,
+      rgba(20,120,70,0.22)  40%,
+      rgba(5,50,25,0.5)     100%
+    );
+  border: 2px solid rgba(70,200,110,0.75);
+  box-shadow:
+    0 0 20px rgba(50,200,100,0.6),
+    0 0  8px rgba(50,200,100,0.4),
+    inset 0 3px 10px rgba(0,0,0,0.8);
+  animation: pulse-wood 1s infinite;
+}
+@keyframes pulse-wood {
+  0%,100%{ box-shadow: 0 0 14px rgba(50,200,100,0.55), inset 0 3px 10px rgba(0,0,0,0.8); }
+  50%    { box-shadow: 0 0 32px rgba(50,200,100,0.9),  inset 0 3px 10px rgba(0,0,0,0.8); }
+}
+
+/* CLAVIJAS — torneadas en madera, iluminación 3D */
+[data-theme="madera"] .peg {
+  background:
+    radial-gradient(circle at 36% 26%,
+      #fce8b0 0%,
+      #e8b060 12%,
+      #c87838 28%,
+      #a05018 50%,
+      #783210 72%,
+      #4a1c06 88%,
+      #2a0e02 100%
+    );
+  box-shadow:
+    0  7px 18px rgba(0,0,0,0.8),
+    0  3px  8px rgba(0,0,0,0.65),
+    inset  4px  4px 12px rgba(255,215,130,0.3),
+    inset -4px -4px 10px rgba(0,0,0,0.6),
+    inset  2px  2px  6px rgba(255,200,100,0.2),
+    inset  0   -5px 10px rgba(0,0,0,0.55);
+  border: none;
+  overflow: hidden;
+}
+
+/* Veta de madera en la clavija */
+[data-theme="madera"] .peg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 30deg,
+      transparent 0deg,   transparent 16deg,
+      rgba(0,0,0,0.07)   16deg, rgba(0,0,0,0.07) 18deg,
+      transparent        18deg, transparent       36deg,
+      rgba(255,180,80,0.04) 36deg, rgba(255,180,80,0.04) 38deg
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Reflejo de luz superior en clavija */
+[data-theme="madera"] .peg::after {
+  content: '';
+  position: absolute;
+  top: 9%; left: 14%;
+  width: 38%; height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,
+    rgba(255,245,200,0.7)  0%,
+    rgba(255,220,140,0.3) 50%,
+    transparent           100%
+  );
+  transform: rotate(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Clavija seleccionada — brillo dorado intenso */
+[data-theme="madera"] .peg.selected {
+  background:
+    radial-gradient(circle at 36% 26%,
+      #fff5c8 0%,
+      #f8d070 10%,
+      #e09840 26%,
+      #b86820 50%,
+      #884010 72%,
+      #502008 90%,
+      #2a0e02 100%
+    );
+  box-shadow:
+    0 0 24px rgba(255,190,60,0.75),
+    0 0 50px rgba(240,150,20,0.4),
+    0 8px 22px rgba(0,0,0,0.75),
+    inset  4px  4px 14px rgba(255,240,160,0.45),
+    inset -4px -4px 12px rgba(0,0,0,0.6);
+  filter: none;
+  transform: scale(1.2);
+  animation: sel-bounce 0.4s ease;
+}
+
+/* Tonos de madera para cada clavija (variaciones naturales) */
+[data-theme="madera"] .pc0{background:radial-gradient(circle at 36% 26%,#fce8b0,#c87838 30%,#8a4018 60%,#3a1602);}
+[data-theme="madera"] .pc1{background:radial-gradient(circle at 36% 26%,#f8d898,#b86820 30%,#7a3010 60%,#2e1002);}
+[data-theme="madera"] .pc2{background:radial-gradient(circle at 36% 26%,#fef0c0,#d89848 30%,#9a5820 60%,#442008);}
+[data-theme="madera"] .pc3{background:radial-gradient(circle at 36% 26%,#f0d090,#b87030 30%,#804018 60%,#321408);}
+[data-theme="madera"] .pc4{background:radial-gradient(circle at 36% 26%,#f8e0a0,#c88040 30%,#8c4a18 60%,#3c1a06);}
+[data-theme="madera"] .pc5{background:radial-gradient(circle at 36% 26%,#e8c878,#a86028 30%,#703010 60%,#280e02);}
+[data-theme="madera"] .pc6{background:radial-gradient(circle at 36% 26%,#fce4a8,#d08a40 30%,#925020 60%,#401808);}
+
+/* HUD en tema madera */
+[data-theme="madera"] .logo-pill,
+[data-theme="madera"] .icon-btn,
+[data-theme="madera"] .stat-pill,
+[data-theme="madera"] .status-pill {
+  background: rgba(15,8,3,0.72);
+  border-color: rgba(160,95,35,0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+[data-theme="madera"] .logo-txt {
+  background: linear-gradient(135deg, #f0c060, #c07830);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(220,150,40,0.6));
+}
+[data-theme="madera"] .logo-sub { color: rgba(200,150,80,0.5); -webkit-text-fill-color: rgba(200,150,80,0.5); }
+[data-theme="madera"] .stat-value { color: #e8b050; }
+[data-theme="madera"] .stat-value.rec { color: #a8c8d0; }
+[data-theme="madera"] .stat-label { color: rgba(200,150,80,0.5); }
+[data-theme="madera"] .status-pill { color: #90d8b8; }
+
+[data-theme="madera"] .controls {
+  background: rgba(10,5,2,0.82);
+  border-top: 1px solid rgba(140,80,25,0.35);
+}
+[data-theme="madera"] .ctrl-btn {
+  background: rgba(60,30,10,0.55);
+  border-color: rgba(150,85,30,0.35);
+  color: #d4a060;
+}
+[data-theme="madera"] .ctrl-btn:active { background: rgba(100,50,15,0.65); }
+[data-theme="madera"] .ctrl-btn.primary {
+  background: linear-gradient(135deg, #b86828, #e8a030);
+  color: #1a0c02;
+  box-shadow: 0 3px 16px rgba(200,120,30,0.5);
+}
+[data-theme="madera"] .dev-credit { color: rgba(180,120,50,0.22); }
+
+/* Progress bar madera */
+[data-theme="madera"] .prog-track { background: rgba(8,4,1,0.7); }
+[data-theme="madera"] .prog-fill {
+  background: linear-gradient(90deg, #8a4010, #c07030, #e8a840);
+  box-shadow: 0 0 8px rgba(200,120,30,0.5);
+}
+
+/* ================================================
+   SISTEMA DE FONDOS FOTOGRÁFICOS
+   ================================================ */
+
+/* Capa de fondo fotográfico — debajo de todo */
+#bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.8s ease, background-image 0.1s;
+  opacity: 0;
+}
+#bg-layer.active { opacity: 1; }
+
+/* Overlay para oscurecer/mezclar la foto con el tema */
+#bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+#bg-overlay.active { opacity: 1; }
+
+/* Cuando hay fondo fotográfico — board zone más transparente */
+body.has-bg .board-zone {
+  background: rgba(0,0,0,0.18) !important;
+  box-shadow: none !important;
+}
+body.has-bg .logo-pill,
+body.has-bg .icon-btn,
+body.has-bg .stat-pill,
+body.has-bg .status-pill {
+  background: rgba(0,0,0,0.6) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+body.has-bg .controls {
+  background: rgba(0,0,0,0.55) !important;
+}
+body.has-bg .ctrl-btn {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* BACKGROUND SHEET */
+.bg-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.bg-sheet.open { display: flex; }
+.bg-panel {
+  background: linear-gradient(160deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 16px 32px;
+  width: 100%; max-width: 480px;
+  animation: sheet-up 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.bg-panel h4 {
+  font-family: 'Righteous', cursive;
+  color: var(--accent2);
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Categorías */
+.bg-category {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin: 14px 0 8px 4px;
+}
+
+/* Grid de miniaturas */
+.bg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.bg-thumb {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 9/16;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.bg-thumb:active { transform: scale(0.95); }
+.bg-thumb.active { border-color: var(--accent2); box-shadow: 0 0 14px rgba(255,234,167,0.5); }
+.bg-img-wrap {
+  width: 100%; height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.bg-thumb .bg-name {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  padding: 10px 3px 4px;
+  letter-spacing: 0.04em;
+  z-index: 1;
+}
+.bg-thumb .bg-check {
+  position: absolute;
+  top: 4px; right: 4px;
+  font-size: 0.9rem;
+  opacity: 0;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.8));
+  z-index: 1;
+}
+.bg-thumb.active .bg-check { opacity: 1; }
+
+/* Opción "Sin fondo" */
+.bg-none-btn {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--text-dim);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+  transition: background 0.18s;
+}
+.bg-none-btn:active { background: rgba(255,255,255,0.12); }
+.bg-none-btn.active { border-color: var(--accent2); color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<!-- Capas de fondo fotográfico -->
+<div id="bg-layer"></div>
+<div id="bg-overlay"></div>
+
+<div id="app">
+
+  <!-- BOARD ocupa todo el espacio -->
+  <div class="board-zone">
+    <div class="tri-board" id="tri-board"></div>
+  </div>
+
+  <!-- HUD FLOTANTE TOP -->
+  <div class="hud-top">
+    <div class="logo-pill">
+      <div class="logo-txt">🎯 Come-Solo</div>
+      <div class="logo-sub">El juego del triángulo</div>
+    </div>
+    <div class="hud-icons">
+      <button class="icon-btn" id="audio-btn" onclick="toggleAudio()">🔊</button>
+      <button class="icon-btn" onclick="openThemes()">🎨</button>
+      <button class="icon-btn" onclick="openBgMenu()">🌄</button>
+    </div>
+  </div>
+
+  <!-- STATS flotando a la izquierda -->
+  <div class="hud-stats">
+    <div class="stat-pill" id="sp-pegs">
+      <span class="stat-label">Piezas</span>
+      <span class="stat-value" id="peg-count">14</span>
+    </div>
+    <div class="stat-pill" id="sp-movs">
+      <span class="stat-label">Movs</span>
+      <span class="stat-value" id="move-count">0</span>
+    </div>
+    <div class="stat-pill" id="sp-rec">
+      <span class="stat-label">Récord</span>
+      <span class="stat-value rec" id="rec-display">–</span>
+    </div>
+  </div>
+
+  <!-- STATUS flotando sobre controles -->
+  <div class="hud-status">
+    <div class="status-pill" id="status-msg">Selecciona una clavija</div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="prog-track">
+    <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+
+  <!-- CONTROLES ABAJO -->
+  <div class="controls">
+    <button class="ctrl-btn" onclick="undoMove()">
+      <span class="cb-icon">↩</span>
+      Deshacer
+    </button>
+    <button class="ctrl-btn primary" onclick="resetGame()">
+      <span class="cb-icon">🔄</span>
+      Reiniciar
+    </button>
+    <button class="ctrl-btn" onclick="openRules()">
+      <span class="cb-icon">📖</span>
+      Reglas
+    </button>
+    <button class="ctrl-btn" onclick="openRecords()">
+      <span class="cb-icon">🏆</span>
+      Récords
+    </button>
+  </div>
+  <div class="dev-credit">Desarrollado por Lic. César Rodríguez</div>
+
+</div><!-- #app -->
+
+<!-- BACKGROUND SHEET -->
+<div class="bg-sheet" id="bg-sheet" onclick="closeSheetOnBg(this, closeBgMenu)">
+  <div class="bg-panel">
+    <div class="sheet-close"></div>
+    <h4>🌄 Fondos</h4>
+    <button class="bg-none-btn" id="bg-none-btn" onclick="setBg(null)">✕ Sin fondo (tema de color)</button>
+
+    <div class="bg-category">🟦 Fondos planos — descanso visual</div>
+    <div class="bg-grid" id="bg-grid-flat"></div>
+
+    <div class="bg-category">🌈 Gradientes suaves</div>
+    <div class="bg-grid" id="bg-grid-gradient"></div>
+
+    <div class="bg-category">🚀 Espacio exterior</div>
+    <div class="bg-grid" id="bg-grid-space"></div>
+
+    <div class="bg-category">🏔️ Paisajes naturales</div>
+    <div class="bg-grid" id="bg-grid-nature"></div>
+
+    <div class="bg-category">🌊 Océanos y agua</div>
+    <div class="bg-grid" id="bg-grid-ocean"></div>
+
+    <div class="bg-category">🌆 Ciudades nocturnas</div>
+    <div class="bg-grid" id="bg-grid-city"></div>
+
+    <div class="bg-category">🎨 Arte y abstracción</div>
+    <div class="bg-grid" id="bg-grid-abstract"></div>
+  </div>
+</div>
+
+<!-- THEME SHEET -->
+<div class="theme-sheet" id="theme-sheet" onclick="closeSheetOnBg(this, closeThemes)">
+  <div class="theme-panel">
+    <div class="sheet-close"></div>
+    <h4>🎨 Seleccionar Tema</h4>
+    <div class="theme-list" id="theme-list"></div>
+  </div>
+</div>
+
+<!-- RULES SHEET -->
+<div class="rules-sheet" id="rules-sheet" onclick="closeSheetOnBg(this, closeRules)">
+  <div class="rules-panel">
+    <div class="sheet-close"></div>
+    <h4>📖 Cómo Jugar</h4>
+    <ul>
+      <li>Tablero triangular de 15 agujeros (5 filas). Comienza con 14 clavijas — el vértice superior vacío.</li>
+      <li>Selecciona una clavija tocándola. Se resaltarán los destinos válidos en verde.</li>
+      <li>Una clavija salta sobre otra adyacente hacia un hueco vacío. La saltada se elimina.</li>
+      <li>Los saltos son válidos en 3 direcciones: horizontal, diagonal-izquierda y diagonal-derecha.</li>
+      <li>Objetivo: dejar exactamente <strong>1 sola clavija</strong> en el tablero.</li>
+      <li>🏆 <strong>¡Genio!</strong> si la última clavija queda en el vértice superior (posición 0).</li>
+      <li>Usa ↩ Deshacer si te equivocas. El récord guarda el juego con menos movimientos ganado.</li>
+    </ul>
+    <div style="margin-top:18px;text-align:center;border-top:1px solid var(--card-border);padding-top:12px;">
+      <div style="font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);">Desarrollado por</div>
+      <div style="font-family:'Righteous',cursive;font-size:0.95rem;color:var(--accent2);margin-top:3px;">Lic. César Rodríguez</div>
+    </div>
+  </div>
+</div>
+
+<!-- RECORDS SHEET -->
+<div class="records-sheet" id="records-sheet" onclick="closeSheetOnBg(this, closeRecords)">
+  <div class="records-panel">
+    <div class="sheet-close"></div>
+    <h4>🏆 Mis Récords</h4>
+    <div id="records-body"></div>
+  </div>
+</div>
+
+<!-- WIN MODAL -->
+<div class="modal-overlay" id="modal-win">
+  <div class="modal win">
+    <div class="big-emoji" id="win-emoji">🏆</div>
+    <h2 id="win-title">¡Ganaste!</h2>
+    <div class="star-row" id="win-stars"></div>
+    <div id="win-badge"></div>
+    <p id="win-msg"></p>
+    <div class="modal-btns">
+      <button class="mbtn primary" onclick="closeModal();resetGame()">🔄 Jugar de Nuevo</button>
+      <button class="mbtn secondary" onclick="closeModal()">Ver Tablero</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOSE MODAL -->
+<div class="modal-overlay" id="modal-lose">
+  <div class="modal lose">
+    <div class="big-emoji">😓</div>
+    <h2>Sin Movimientos</h2>
+    <p id="lose-msg"></p>
+    <div class="modal-btns">
+      <button class="mbtn primary" onclick="closeModal();resetGame()">🔄 Intentar de Nuevo</button>
+      <button class="mbtn secondary" onclick="closeModal();undoMove()">↩ Deshacer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST & CONFETTI -->
+<div class="toast" id="toast"></div>
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+// =====================================================
+// TRIANGLE BOARD — layout
+// =====================================================
+//         [0]
+//        [1][2]
+//       [3][4][5]
+//      [6][7][8][9]
+//    [10][11][12][13][14]
+//
+const TRI_ROW_START = [0, 1, 3, 6, 10];
+
+function triIdx(r, c) {
+  if (r < 0 || r > 4 || c < 0 || c > r) return -1;
+  return TRI_ROW_START[r] + c;
+}
+function triRow(i) { for (let r = 4; r >= 0; r--) if (i >= TRI_ROW_START[r]) return r; return 0; }
+function triCol(i) { return i - TRI_ROW_START[triRow(i)]; }
+
+// 36 valid jumps: [from, over, to]
+const TRI_JUMPS = (function() {
+  const jumps = [];
+  const DIRS = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1]];
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c <= r; c++) {
+      const from = triIdx(r, c);
+      for (const [dr, dc] of DIRS) {
+        const mid  = triIdx(r + dr,   c + dc);
+        const dest = triIdx(r + 2*dr, c + 2*dc);
+        if (mid !== -1 && dest !== -1) jumps.push([from, mid, dest]);
+      }
+    }
+  }
+  return jumps;
+})();
+
+// =====================================================
+// GAME STATE
+// =====================================================
+let triBoard = [];
+let selectedIdx = null;
+let validMoves  = [];
+let moveCount   = 0;
+let pegCount    = 0;
+let history     = [];
+
+const INIT_BOARD = [0, 1,1, 1,1,1, 1,1,1,1, 1,1,1,1,1]; // pos 0 vacío
+
+// =====================================================
+// INIT / RESET
+// =====================================================
+function initGame() {
+  triBoard = [...INIT_BOARD];
+  selectedIdx = null;
+  validMoves  = [];
+  moveCount   = 0;
+  pegCount    = triBoard.filter(v => v === 1).length;
+  history     = [];
+  renderBoard();
+  updateStats();
+  updateRecordDisplay();
+  setStatus('Selecciona una clavija para comenzar');
+}
+
+function resetGame() {
+  sfxReset();
+  initGame();
+}
+
+// =====================================================
+// CELL SIZE — usa TODA la pantalla disponible
+// =====================================================
+function calcCellSize() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  // Bottom controls bar height ~62px + safe area
+  const ctrlH = 62 + (window.screen ? 0 : 0);
+  // Available height for the board
+  const availH = vh - ctrlH - 16; // 16px padding vertical
+  // Available width (full screen)
+  const availW = vw - 16; // 8px padding each side
+
+  // Triangle: 5 rows of cells + gaps
+  // Height: 5 cells tall. Each row offset = cell center to center = sz + gap
+  // For equilateral layout: row height = sz * 0.866 + gap (but we use square cells stacked)
+  // Widest row: 5 cells + 4 gaps
+  const gap = Math.max(3, vw * 0.01);
+
+  // By width: (availW - 4*gap) / 5
+  const szByW = (availW - 4 * gap) / 5;
+
+  // By height: (availH - 4*gap) / 5
+  const szByH = (availH - 4 * gap) / 5;
+
+  // Take the smaller to fit both axes
+  const sz = Math.floor(Math.min(szByW, szByH));
+  return { sz: Math.max(44, Math.min(100, sz)), gap };
+}
+
+// =====================================================
+// RENDER
+// =====================================================
+function renderBoard() {
+  const { sz, gap } = calcCellSize();
+  const board = document.getElementById('tri-board');
+  board.innerHTML = '';
+
+  const targetIndices = validMoves.map(j => j[2]);
+
+  for (let r = 0; r < 5; r++) {
+    const row = document.createElement('div');
+    row.className = 'tri-row';
+    row.style.marginBottom = (r < 4 ? gap : 0) + 'px';
+
+    for (let c = 0; c <= r; c++) {
+      const idx = TRI_ROW_START[r] + c;
+      const val = triBoard[idx];
+      const cell = document.createElement('div');
+      cell.className = 'tri-cell';
+      cell.style.width  = sz + 'px';
+      cell.style.height = sz + 'px';
+      cell.style.marginLeft  = (c > 0 ? gap : 0) + 'px';
+
+      if (val === 1) {
+        const isSelected = selectedIdx === idx;
+        const colorIdx = (r * 5 + c) % 7;
+        const peg = document.createElement('div');
+        peg.className = `peg pc${colorIdx}${isSelected ? ' selected' : ''}`;
+        peg.addEventListener('click', () => onPegClick(idx));
+        cell.appendChild(peg);
+      } else {
+        cell.classList.add('empty-hole');
+        if (targetIndices.includes(idx)) cell.classList.add('valid-target');
+        cell.addEventListener('click', () => onHoleClick(idx));
+      }
+
+      // Position label (small number)
+      const lbl = document.createElement('span');
+      lbl.className = 'pos-lbl';
+      lbl.textContent = idx;
+      cell.appendChild(lbl);
+
+      row.appendChild(cell);
+    }
+    board.appendChild(row);
+  }
+}
+
+// =====================================================
+// INTERACTION
+// =====================================================
+function onPegClick(idx) {
+  if (selectedIdx === idx) {
+    // Deselect
+    selectedIdx = null; validMoves = [];
+    sfxDeselect();
+    setStatus('Selecciona una clavija para mover');
+  } else {
+    selectedIdx = idx;
+    validMoves = TRI_JUMPS.filter(([f,o,t]) => f === idx && triBoard[o] === 1 && triBoard[t] === 0);
+    if (validMoves.length === 0) {
+      sfxError();
+      setStatus('Esta clavija no puede moverse');
+    } else {
+      sfxSelect();
+      setStatus(`${validMoves.length} movimiento${validMoves.length > 1 ? 's' : ''} disponible${validMoves.length > 1 ? 's' : ''}`);
+    }
+  }
+  renderBoard();
+}
+
+function onHoleClick(idx) {
+  if (selectedIdx === null) return;
+  const jump = validMoves.find(([f,o,t]) => t === idx);
+  if (!jump) {
+    selectedIdx = null; validMoves = [];
+    sfxDeselect();
+    renderBoard(); return;
+  }
+  applyMove(jump);
+  sfxMove();
+  selectedIdx = null; validMoves = [];
+  renderBoard();
+  updateStats();
+  setTimeout(checkEnd, 220);
+}
+
+function applyMove([f, o, t]) {
+  history.push({ board: [...triBoard], moveCount, pegCount });
+  if (history.length > 50) history.shift();
+  triBoard[f] = 0;
+  triBoard[o] = 0;
+  triBoard[t] = 1;
+  moveCount++;
+  pegCount--;
+}
+
+function undoMove() {
+  if (!history.length) { setStatus('No hay movimientos para deshacer'); sfxError(); return; }
+  const prev = history.pop();
+  triBoard   = prev.board;
+  moveCount  = prev.moveCount;
+  pegCount   = prev.pegCount;
+  selectedIdx = null; validMoves = [];
+  sfxUndo();
+  renderBoard(); updateStats();
+  setStatus('Movimiento deshecho');
+  closeModal();
+}
+
+function hasAnyMove() {
+  return TRI_JUMPS.some(([f,o,t]) => triBoard[f] === 1 && triBoard[o] === 1 && triBoard[t] === 0);
+}
+
+// =====================================================
+// GAME END
+// =====================================================
+function checkEnd() {
+  if (pegCount === 1) {
+    const lastIdx = triBoard.indexOf(1);
+    const perfect = lastIdx === 0; // apex
+    showWin(perfect);
+    return;
+  }
+  if (!hasAnyMove()) { showLose(); return; }
+  setStatus(`${pegCount} clavija${pegCount > 1 ? 's' : ''} restante${pegCount > 1 ? 's' : ''}`);
+}
+
+// =====================================================
+// UI
+// =====================================================
+function updateStats() {
+  document.getElementById('peg-count').textContent  = pegCount;
+  document.getElementById('move-count').textContent = moveCount;
+
+  // Animate pills on move
+  if (moveCount > 0) {
+    ['sp-pegs','sp-movs'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('highlight');
+      void el.offsetWidth;
+      el.classList.add('highlight');
+      setTimeout(() => el.classList.remove('highlight'), 350);
+    });
+  }
+
+  // Progress bar
+  const pct = ((14 - pegCount) / 13) * 100;
+  document.getElementById('prog-fill').style.width = Math.min(100, pct) + '%';
+}
+
+function setStatus(msg) {
+  const el = document.getElementById('status-msg');
+  if (el) el.textContent = msg;
+}
+
+function updateRecordDisplay() {
+  const r = getRecord();
+  const el = document.getElementById('rec-display');
+  if (el) el.textContent = r ? r.moves + ' mv' : '–';
+}
+
+// =====================================================
+// WIN / LOSE MODALS
+// =====================================================
+function showWin(perfect) {
+  const emoji = perfect ? '🏆' : '🎉';
+  const title = perfect ? '¡Genio!' : '¡Ganaste!';
+  const msg   = perfect
+    ? `¡La última clavija quedó en el vértice! ${moveCount} movimientos. ¡Eres un maestro del Come-Solo!`
+    : `1 sola clavija en ${moveCount} movimientos. ¡Intenta dejarlo en el vértice superior para puntuación perfecta!`;
+
+  const stars = perfect ? 3 : 2;
+  document.getElementById('win-stars').innerHTML = [1,2,3].map((s,i) =>
+    `<span class="star${s<=stars?' lit':''}" style="animation-delay:${i*0.13}s">${s<=stars?'⭐':'☆'}</span>`
+  ).join('');
+
+  document.getElementById('win-emoji').textContent = emoji;
+  document.getElementById('win-title').textContent = title;
+  document.getElementById('win-msg').textContent   = msg;
+
+  // Save record
+  const { isNew, prevMoves } = saveRecord(moveCount, perfect);
+  const badge = document.getElementById('win-badge');
+  if (isNew) {
+    const prevTxt = prevMoves !== null ? ` (antes: ${prevMoves})` : '';
+    badge.innerHTML = `<div class="rec-badge">🏅 ¡Nuevo Récord!${prevTxt}</div>`;
+    setTimeout(() => showToast('🏅 ¡Nuevo récord personal!'), 700);
+  } else {
+    badge.innerHTML = '';
+  }
+
+  document.getElementById('modal-win').classList.add('open');
+  sfxWin(perfect);
+  updateRecordDisplay();
+  if (perfect) launchConfetti();
+}
+
+function showLose() {
+  document.getElementById('lose-msg').textContent =
+    `Quedaron ${pegCount} clavijas sin movimientos posibles. ¡Usa Deshacer o intenta de nuevo!`;
+  document.getElementById('modal-lose').classList.add('open');
+  sfxLose();
+}
+
+function closeModal() {
+  document.getElementById('modal-win').classList.remove('open');
+  document.getElementById('modal-lose').classList.remove('open');
+}
+
+// =====================================================
+// RECORDS
+// =====================================================
+function getRecord() {
+  try { return JSON.parse(localStorage.getItem('triq_record') || 'null'); }
+  catch(e) { return null; }
+}
+
+function saveRecord(moves, perfect) {
+  const prev = getRecord();
+  let isNew = false;
+  if (!prev || moves < prev.moves || (moves === prev.moves && perfect && !prev.perfect)) {
+    localStorage.setItem('triq_record', JSON.stringify({
+      moves, perfect,
+      date: new Date().toLocaleDateString('es-MX'),
+      pegsLeft: 1
+    }));
+    isNew = true;
+  }
+  return { isNew, prevMoves: prev ? prev.moves : null };
+}
+
+function openRecords() {
+  const r = getRecord();
+  const body = document.getElementById('records-body');
+  if (!r) {
+    body.innerHTML = '<div class="rec-empty">Aún no has ganado ninguna partida.<br>¡Sigue intentando!</div>';
+  } else {
+    body.innerHTML = `
+      <div class="rec-row">
+        <span class="rec-icon">${r.perfect ? '🏆' : '🎉'}</span>
+        <div class="rec-info">
+          <div class="rec-title">${r.perfect ? 'Victoria Perfecta ⭐' : 'Victoria'}</div>
+          <div class="rec-detail">${r.date}${r.perfect ? ' · Clavija en el vértice' : ''}</div>
+        </div>
+        <span class="rec-val">${r.moves}<small style="font-size:0.6rem;color:var(--text-dim)"> mov</small></span>
+      </div>
+      <div class="rec-row" style="opacity:0.6">
+        <span class="rec-icon">🎯</span>
+        <div class="rec-info">
+          <div class="rec-title">Objetivo</div>
+          <div class="rec-detail">Dejar 1 clavija en el vértice (pos 0)</div>
+        </div>
+        <span class="rec-val" style="font-size:0.9rem;color:var(--accent3)">Mín movs</span>
+      </div>`;
+  }
+  document.getElementById('records-sheet').classList.add('open');
+}
+function closeRecords() { document.getElementById('records-sheet').classList.remove('open'); }
+
+// =====================================================
+// THEMES
+// =====================================================
+const THEMES = [
+  { id:'default',  name:'Galaxia',   desc:'Morado espacial — el clásico', swatch:'linear-gradient(135deg,#ff9ff3,#302b63)' },
+  { id:'neon',     name:'Neon',      desc:'Negro con luces de neón',      swatch:'linear-gradient(135deg,#00ff88,#ff00aa)' },
+  { id:'ocean',    name:'Océano',    desc:'Azules profundos y cristalinos',swatch:'linear-gradient(135deg,#00b4d8,#0077b6)' },
+  { id:'retro',    name:'Retro 80s', desc:'Naranja y amarillo de arcade', swatch:'linear-gradient(135deg,#ff6600,#ffcc00)' },
+  { id:'obsidian', name:'Obsidian',  desc:'Negro con dorado elegante',    swatch:'linear-gradient(135deg,#c9a84c,#1a1a1a)' },
+  { id:'madera',   name:'🪵 Madera', desc:'Tablero de madera real con clavijas torneadas', swatch:'linear-gradient(135deg,#f0c060,#6b3a14)' },
+];
+
+function setTheme(id) {
+  document.documentElement.setAttribute('data-theme', id === 'default' ? '' : id);
+  localStorage.setItem('triq_theme', id);
+  renderThemeList(id);
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem('triq_theme') || 'default';
+  document.documentElement.setAttribute('data-theme', saved === 'default' ? '' : saved);
+  renderThemeList(saved);
+}
+
+function renderThemeList(active) {
+  const list = document.getElementById('theme-list');
+  list.innerHTML = THEMES.map(t => `
+    <div class="theme-item${t.id === active ? ' active' : ''}" onclick="setTheme('${t.id}')">
+      <div class="theme-swatch" style="background:${t.swatch}"></div>
+      <div>
+        <div class="theme-name">${t.name}</div>
+        <div class="theme-desc">${t.desc}</div>
+      </div>
+      <span class="theme-check">✓</span>
+    </div>
+  `).join('');
+}
+
+function openThemes() {
+  const saved = localStorage.getItem('triq_theme') || 'default';
+  renderThemeList(saved);
+  document.getElementById('theme-sheet').classList.add('open');
+}
+function closeThemes() { document.getElementById('theme-sheet').classList.remove('open'); }
+
+// =====================================================
+// RULES
+// =====================================================
+function openRules() { document.getElementById('rules-sheet').classList.add('open'); }
+function closeRules() { document.getElementById('rules-sheet').classList.remove('open'); }
+
+function closeSheetOnBg(overlay, closeFn) {
+  // Close only if tap was on the overlay itself (not the panel inside)
+  if (event.target === overlay) closeFn();
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+let _toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// =====================================================
+// CONFETTI
+// =====================================================
+function launchConfetti() {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#ff9ff3','#ffeaa7','#48dbfb','#1dd1a1','#a29bfe','#ff6b6b','#feca57'];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width  = (6 + Math.random() * 9) + 'px';
+    c.style.height = (6 + Math.random() * 9) + 'px';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay   = (Math.random() * 0.8) + 's';
+    wrap.appendChild(c);
+    c.addEventListener('animationend', () => c.remove());
+  }
+}
+
+// =====================================================
+// AUDIO ENGINE
+// =====================================================
+let audioCtx = null;
+let masterGain = null;
+let audioEnabled = true;
+
+function initAudio() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+    masterGain.connect(audioCtx.destination);
+  } catch(e) { audioCtx = null; }
+}
+
+function ensureAudio() {
+  initAudio();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  const btn = document.getElementById('audio-btn');
+  if (audioEnabled) {
+    btn.textContent = '🔊';
+    btn.classList.remove('muted');
+    if (masterGain) masterGain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+    sfxToggleOn();
+  } else {
+    btn.textContent = '🔇';
+    btn.classList.add('muted');
+    if (masterGain) masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  }
+}
+
+function playTone(freq, type, startTime, dur, gainVal) {
+  if (!audioCtx || !masterGain) return;
+  const osc = audioCtx.createOscillator();
+  const g   = audioCtx.createGain();
+  osc.connect(g); g.connect(masterGain);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  g.gain.setValueAtTime(gainVal, startTime);
+  g.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+  osc.start(startTime); osc.stop(startTime + dur + 0.01);
+}
+
+function playNoise(startTime, dur, gainVal, cutoff = 800) {
+  if (!audioCtx || !masterGain) return;
+  const bufSize = Math.floor(audioCtx.sampleRate * dur);
+  const buf  = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+  const src    = audioCtx.createBufferSource();
+  src.buffer   = buf;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type  = 'bandpass';
+  filter.frequency.value = cutoff;
+  filter.Q.value = 0.8;
+  const g = audioCtx.createGain();
+  src.connect(filter); filter.connect(g); g.connect(masterGain);
+  g.gain.setValueAtTime(gainVal, startTime);
+  g.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+  src.start(startTime); src.stop(startTime + dur + 0.01);
+}
+
+function sfxSelect() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  playTone(520, 'sine', t, 0.08, 0.4);
+  playTone(780, 'sine', t + 0.02, 0.06, 0.2);
+}
+function sfxDeselect() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  playTone(400, 'sine', audioCtx.currentTime, 0.07, 0.25);
+}
+function sfxMove() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  playNoise(t, 0.06, 0.5, 200);
+  playTone(180, 'triangle', t, 0.1, 0.5);
+  playTone(880, 'sine', t + 0.05, 0.12, 0.3);
+  playTone(1100, 'sine', t + 0.09, 0.1, 0.2);
+}
+function sfxError() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  playTone(200, 'square', t, 0.06, 0.3);
+  playTone(170, 'square', t + 0.07, 0.06, 0.25);
+}
+function sfxUndo() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g   = audioCtx.createGain();
+  osc.connect(g); g.connect(masterGain);
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(600, t);
+  osc.frequency.exponentialRampToValueAtTime(250, t + 0.2);
+  g.gain.setValueAtTime(0.4, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+  osc.start(t); osc.stop(t + 0.22);
+}
+function sfxWin(perfect) {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  if (perfect) {
+    const notes = [523,659,784,1047,1319,1047,784,659,1047,1319];
+    const durs  = [0.12,0.12,0.12,0.18,0.12,0.10,0.10,0.10,0.15,0.4];
+    let cur = t;
+    notes.forEach((f,i) => { playTone(f,'triangle',cur,durs[i]+0.1,0.5); cur+=durs[i]; });
+    for (let i=0;i<8;i++) setTimeout(()=>{ if(audioCtx&&audioEnabled) playTone(1200+Math.random()*800,'sine',audioCtx.currentTime,0.15,0.15); },300+i*120);
+  } else {
+    const notes=[523,659,784,1047]; let cur=t;
+    notes.forEach(f=>{ playTone(f,'triangle',cur,0.18,0.45); cur+=0.13; });
+    playTone(784,'sine',cur,0.4,0.3);
+  }
+}
+function sfxLose() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t=audioCtx.currentTime; const notes=[392,330,294,247,220]; let cur=t;
+  notes.forEach(f=>{ playTone(f,'triangle',cur,0.22,0.4); cur+=0.18; });
+}
+function sfxToggleOn() {
+  ensureAudio(); if (!audioCtx||!audioEnabled) return;
+  const t=audioCtx.currentTime;
+  playTone(440,'sine',t,0.08,0.35);
+  playTone(880,'sine',t+0.08,0.1,0.25);
+}
+function sfxReset() {
+  if (!audioEnabled) return; ensureAudio(); if (!audioCtx) return;
+  const t=audioCtx.currentTime;
+  playNoise(t,0.3,0.4,600);
+  const osc=audioCtx.createOscillator(); const g=audioCtx.createGain();
+  osc.connect(g); g.connect(masterGain); osc.type='sine';
+  osc.frequency.setValueAtTime(300,t);
+  osc.frequency.exponentialRampToValueAtTime(600,t+0.25);
+  g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.28);
+  osc.start(t); osc.stop(t+0.3);
+}
+
+// =====================================================
+// HANDLE RESIZE
+// =====================================================
+window.addEventListener('resize', () => {
+  if (triBoard.length) renderBoard();
+});
+
+// =====================================================
+// SISTEMA DE FONDOS FOTOGRÁFICOS
+// =====================================================
+const BG_CATALOG = {
+
+  space: {
+    label: '🚀 Espacio exterior',
+    items: [
+      { id:'nebula',       name:'Nebulosa',        url:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=95&fit=crop' },
+      { id:'milkyway',     name:'Vía Láctea',      url:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1200&q=95&fit=crop' },
+      { id:'galaxy',       name:'Galaxia',          url:'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1200&q=95&fit=crop' },
+      { id:'aurora',       name:'Aurora Boreal',    url:'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=95&fit=crop' },
+      { id:'stars',        name:'Estrellas',        url:'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&q=95&fit=crop' },
+      { id:'supernova',    name:'Supernova',        url:'https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1200&q=95&fit=crop' },
+      { id:'cosmos',       name:'Cosmos',           url:'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200&q=95&fit=crop' },
+      { id:'moonrise',     name:'Luna llena',       url:'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?w=1200&q=95&fit=crop' },
+      { id:'deepspace',    name:'Espacio profundo', url:'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1200&q=95&fit=crop' },
+    ]
+  },
+
+  nature: {
+    label: '🏔️ Paisajes naturales',
+    items: [
+      { id:'mountains',    name:'Montañas',         url:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=95&fit=crop' },
+      { id:'forest',       name:'Bosque',           url:'https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=95&fit=crop' },
+      { id:'canyon',       name:'Gran Cañón',       url:'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=1200&q=95&fit=crop' },
+      { id:'volcano',      name:'Volcán',           url:'https://images.unsplash.com/photo-1510797215324-95aa89f43c33?w=1200&q=95&fit=crop' },
+      { id:'desert',       name:'Desierto',         url:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=95&fit=crop' },
+      { id:'waterfall',    name:'Cascada',          url:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1200&q=95&fit=crop' },
+      { id:'fjord',        name:'Fiordo',           url:'https://images.unsplash.com/photo-1520769945061-0a448c463865?w=1200&q=95&fit=crop' },
+      { id:'lavender',     name:'Campo lavanda',    url:'https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1200&q=95&fit=crop' },
+      { id:'autumn',       name:'Otoño',            url:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=95&fit=crop' },
+    ]
+  },
+
+  ocean: {
+    label: '🌊 Océanos y agua',
+    items: [
+      { id:'underwater',   name:'Submarino',        url:'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=1200&q=95&fit=crop' },
+      { id:'storm',        name:'Tormenta',         url:'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200&q=95&fit=crop' },
+      { id:'tropics',      name:'Trópico',          url:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=95&fit=crop' },
+      { id:'iceberg',      name:'Iceberg',          url:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=95&fit=crop' },
+      { id:'reef',         name:'Arrecife coral',  url:'https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1200&q=95&fit=crop' },
+      { id:'waves',        name:'Olas',             url:'https://images.unsplash.com/photo-1505459668311-8dfac7952bf0?w=1200&q=95&fit=crop' },
+      { id:'lagoon',       name:'Laguna',           url:'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=95&fit=crop' },
+      { id:'lake',         name:'Lago espejo',      url:'https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1200&q=95&fit=crop' },
+      { id:'river',        name:'Río de montaña',  url:'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1200&q=95&fit=crop' },
+    ]
+  },
+
+  city: {
+    label: '🌆 Ciudades nocturnas',
+    items: [
+      { id:'tokyo',        name:'Tokio',            url:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=95&fit=crop' },
+      { id:'newyork',      name:'Nueva York',       url:'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1200&q=95&fit=crop' },
+      { id:'hongkong',     name:'Hong Kong',        url:'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=1200&q=95&fit=crop' },
+      { id:'dubai',        name:'Dubái',            url:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=95&fit=crop' },
+      { id:'shanghai',     name:'Shanghái',         url:'https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?w=1200&q=95&fit=crop' },
+      { id:'chicago',      name:'Chicago',          url:'https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=1200&q=95&fit=crop' },
+      { id:'paris',        name:'París',            url:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=95&fit=crop' },
+      { id:'singapore',    name:'Singapur',         url:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=95&fit=crop' },
+      { id:'lasvegas',     name:'Las Vegas',        url:'https://images.unsplash.com/photo-1605833556294-ea5c7a74f57d?w=1200&q=95&fit=crop' },
+    ]
+  },
+
+  abstract: {
+    label: '🎨 Arte y abstracción',
+    items: [
+      { id:'lava',         name:'Lava fluida',      url:'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1200&q=95&fit=crop' },
+      { id:'smoke',        name:'Humo de color',    url:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200&q=95&fit=crop' },
+      { id:'crystals',     name:'Cristales',        url:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=95&fit=crop' },
+      { id:'marble',       name:'Mármol',           url:'https://images.unsplash.com/photo-1558591710-4b4a1ae0f664?w=1200&q=95&fit=crop' },
+      { id:'ink',          name:'Tinta en agua',    url:'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1200&q=95&fit=crop' },
+      { id:'lightning',    name:'Relámpago',        url:'https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?w=1200&q=95&fit=crop' },
+    ]
+  },
+
+  flat: {
+    label: '🟦 Fondos planos (descanso visual)',
+    items: [
+      { id:'flat_midnight',  name:'Medianoche',     css:'#0d1117' },
+      { id:'flat_slate',     name:'Pizarra',        css:'#1e293b' },
+      { id:'flat_charcoal',  name:'Carbón',         css:'#1c1c1e' },
+      { id:'flat_navy',      name:'Azul marino',    css:'#0a192f' },
+      { id:'flat_forest',    name:'Verde bosque',   css:'#0d1f12' },
+      { id:'flat_wine',      name:'Vino tinto',     css:'#1a0a10' },
+      { id:'flat_coffee',    name:'Café oscuro',    css:'#1a1208' },
+      { id:'flat_storm',     name:'Gris tormenta',  css:'#1a1f2e' },
+      { id:'flat_ink',       name:'Tinta china',    css:'#08090a' },
+      { id:'flat_violet',    name:'Violeta noche',  css:'#12091f' },
+      { id:'flat_teal',      name:'Verde agua',     css:'#071a1f' },
+      { id:'flat_bronze',    name:'Bronce oscuro',  css:'#1a1005' },
+    ]
+  },
+
+  gradient: {
+    label: '🌈 Gradientes suaves',
+    items: [
+      { id:'grad_aurora',    name:'Aurora',         css:'linear-gradient(160deg,#0f2027,#203a43,#2c5364)' },
+      { id:'grad_galaxy',    name:'Galaxia',        css:'linear-gradient(160deg,#0f0c29,#302b63,#24243e)' },
+      { id:'grad_forest',    name:'Bosque',         css:'linear-gradient(160deg,#0a1628,#1a3a2a,#0d2010)' },
+      { id:'grad_wine',      name:'Atardecer vino', css:'linear-gradient(160deg,#1a0520,#2d1040,#0d0818)' },
+      { id:'grad_ember',     name:'Brasa',          css:'linear-gradient(160deg,#1a0800,#3d1500,#200a00)' },
+      { id:'grad_deep',      name:'Mar profundo',   css:'linear-gradient(160deg,#050d18,#0a2030,#041018)' },
+      { id:'grad_steel',     name:'Acero',          css:'linear-gradient(160deg,#0d1117,#161b22,#21262d)' },
+      { id:'grad_jade',      name:'Jade',           css:'linear-gradient(160deg,#071810,#0e2e1c,#051208)' },
+      { id:'grad_obsidian',  name:'Obsidiana',      css:'linear-gradient(160deg,#0a0a0a,#1a1a1a,#0d0d0d)' },
+    ]
+  },
+};
+
+let currentBg = null;
+
+function setBg(bgId) {
+  currentBg = bgId;
+  localStorage.setItem('comesolo_bg', bgId || '');
+
+  const layer   = document.getElementById('bg-layer');
+  const overlay = document.getElementById('bg-overlay');
+
+  if (!bgId) {
+    layer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('has-bg');
+    setTimeout(() => {
+      layer.style.backgroundImage = '';
+      layer.style.background = '';
+    }, 800);
+    renderBgGrid();
+    updateBgNoneBtn();
+    return;
+  }
+
+  // Buscar en todas las categorías
+  let found = null;
+  for (const cat of Object.values(BG_CATALOG)) {
+    const f = cat.items.find(b => b.id === bgId);
+    if (f) { found = f; break; }
+  }
+  if (!found) return;
+
+  if (found.css) {
+    // Fondo plano o gradiente — aplica directo, sin imagen
+    layer.style.backgroundImage = '';
+    layer.style.background = found.css;
+    layer.classList.add('active');
+    overlay.classList.remove('active'); // sin overlay oscuro en fondos planos
+    document.body.classList.add('has-bg');
+  } else {
+    // Imagen fotográfica
+    const img = new Image();
+    img.onload = () => {
+      layer.style.background = '';
+      layer.style.backgroundImage = `url('${found.url}')`;
+      layer.style.backgroundSize = 'cover';
+      layer.style.backgroundPosition = 'center';
+      layer.classList.add('active');
+      overlay.classList.add('active');
+      document.body.classList.add('has-bg');
+    };
+    img.onerror = () => {
+      // fallback si la imagen no carga
+      layer.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.classList.remove('has-bg');
+    };
+    img.src = found.url;
+  }
+
+  renderBgGrid();
+  updateBgNoneBtn();
+}
+
+function loadBg() {
+  const saved = localStorage.getItem('comesolo_bg') || '';
+  if (saved) setBg(saved);
+}
+
+function renderBgGrid() {
+  const catMap = {
+    space:    'bg-grid-space',
+    nature:   'bg-grid-nature',
+    ocean:    'bg-grid-ocean',
+    city:     'bg-grid-city',
+    abstract: 'bg-grid-abstract',
+    flat:     'bg-grid-flat',
+    gradient: 'bg-grid-gradient',
+  };
+
+  for (const [catKey, gridId] of Object.entries(catMap)) {
+    const grid = document.getElementById(gridId);
+    if (!grid) continue;
+    const cat = BG_CATALOG[catKey];
+    grid.innerHTML = cat.items.map(bg => {
+      const thumbStyle = bg.css
+        ? `background:${bg.css};`
+        : `background:url('${bg.url}&w=300&h=500') center/cover;`;
+      return `
+        <div class="bg-thumb${currentBg === bg.id ? ' active' : ''}" onclick="setBg('${bg.id}')">
+          <div class="bg-img-wrap" style="${thumbStyle}"></div>
+          <div class="bg-name">${bg.name}</div>
+          <div class="bg-check">✓</div>
+        </div>`;
+    }).join('');
+  }
+}
+
+function updateBgNoneBtn() {
+  const btn = document.getElementById('bg-none-btn');
+  if (btn) btn.classList.toggle('active', !currentBg);
+}
+
+function openBgMenu() {
+  renderBgGrid();
+  updateBgNoneBtn();
+  document.getElementById('bg-sheet').classList.add('open');
+}
+function closeBgMenu() { document.getElementById('bg-sheet').classList.remove('open'); }
+
+// =====================================================
+// BOOT
+// =====================================================
+(function boot() {
+  loadTheme();
+  loadBg();
+  initGame();
+})();
+</script>
+</body>
+</html>
